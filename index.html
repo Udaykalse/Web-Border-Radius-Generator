@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Border Radius Generator</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Border Radius Generator</h1>
+            <p>Create and preview CSS border-radius values with ease</p>
+        </header>
+        
+        <div class="container">
+            <div class="preview-section">
+                <div class="box-container">
+                    <div class="box" id="box"></div>
+                </div>
+                <div class="shape-controls">
+                    <label for="shapeType">Shape Type:</label>
+                    <select id="shapeType" onchange="changeShapeType()">
+                        <option value="box">Box</option>
+                        <option value="circle">Circle</option>
+                        <option value="oval">Oval</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                    
+                    <label for="boxColor">Box Color:</label>
+                    <input type="color" id="boxColor" value="#ffe054" onchange="updateBoxColor()">
+                    
+                    <label for="bgColor">Background Color:</label>
+                    <input type="color" id="bgColor" value="#6366ff" onchange="updateBackgroundColor()">
+                </div>
+            </div>
+            
+            <div class="controls-section">
+                <div class="controls">
+                    <div class="slider-container">
+                        <label for="tl">Top Left:</label>
+                        <input type="range" id="tl" min="0" max="100" value="0" oninput="updateBorderRadius()">
+                        <span id="tlValue">0</span>
+                        <span class="unit">px</span>
+                    </div>
+                    
+                    <div class="slider-container">
+                        <label for="tr">Top Right:</label>
+                        <input type="range" id="tr" min="0" max="100" value="0" oninput="updateBorderRadius()">
+                        <span id="trValue">0</span>
+                        <span class="unit">px</span>
+                    </div>
+                    
+                    <div class="slider-container">
+                        <label for="br">Bottom Right:</label>
+                        <input type="range" id="br" min="0" max="100" value="0" oninput="updateBorderRadius()">
+                        <span id="brValue">0</span>
+                        <span class="unit">px</span>
+                    </div>
+                    
+                    <div class="slider-container">
+                        <label for="bl">Bottom Left:</label>
+                        <input type="range" id="bl" min="0" max="100" value="0" oninput="updateBorderRadius()">
+                        <span id="blValue">0</span>
+                        <span class="unit">px</span>
+                    </div>
+                    
+                    <div class="slider-container">
+                        <label for="unitType">Unit:</label>
+                        <select id="unitType" onchange="changeUnit()">
+                            <option value="px">px</option>
+                            <option value="%">%</option>
+                            <option value="em">em</option>
+                            <option value="rem">rem</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="presets">
+                    <h3>Presets</h3>
+                    <div class="preset-buttons">
+                        <button class="preset-btn" onclick="applyPreset('square')">Square</button>
+                        <button class="preset-btn" onclick="applyPreset('rounded')">Rounded</button>
+                        <button class="preset-btn" onclick="applyPreset('circle')">Circle</button>
+                        <button class="preset-btn" onclick="applyPreset('pill')">Pill</button>
+                        <button class="preset-btn" onclick="applyPreset('random')">Random</button>
+                    </div>
+                </div>
+                
+                <div class="code-section">
+                    <h3>CSS Code</h3>
+                    <div class="code" id="code">border-radius: 0px 0px 0px 0px;</div>
+                    <div class="code-actions">
+                        <button class="copy-btn" onclick="copyCode()">Copy CSS</button>
+                        <button class="reset-btn" onclick="resetValues()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Made with ❤️ for developers</p>
+        </footer>
+    </div>
+    
+    <script src="./script.js"></script>
+</body>
+</html>
